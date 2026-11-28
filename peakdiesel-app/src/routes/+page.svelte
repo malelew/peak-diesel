@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { dev } from '$app/environment';
+	import Answer from '$lib/components/Answer.svelte';
 	let { data } = $props();
 
 	let previewPeak = $state(false);
@@ -19,6 +20,8 @@
 	class:bg-orange-800={isPeak}
 	class:bg-blue-700={!isPeak}
 >
+	<Answer {isPeak} {latestPrice}></Answer>
+
 	{#if dev}
 		<button
 			onclick={previewPeakClick}
