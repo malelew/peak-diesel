@@ -23,7 +23,7 @@
 	class:bg-blue-700={!isPeak}
 >
 	<header class="space-y-1">
-		<h2 class="text-xl text-balance">Have we reached peak diesel prices?</h2>
+		<p class="text-xl text-balance">Have we reached peak diesel prices?</p>
 		<h1 class="text-8xl font-black tracking-tight">
 			{isPeak ? 'Yes' : 'No'}
 		</h1>
