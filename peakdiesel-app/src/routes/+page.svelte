@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { dev } from '$app/environment';
+	import { slide } from 'svelte/transition';
 	import Answer from '$lib/components/Answer.svelte';
 	let { data } = $props();
 
 	let previewPeak = $state(false);
+	let showChart = $state(false);
 
 	function previewPeakClick() {
 		previewPeak = !previewPeak;
@@ -21,7 +23,16 @@
 	class:bg-blue-700={!isPeak}
 >
 	<Answer {isPeak} {latestPrice}></Answer>
-
+	<div class="mx-auto w-full max-w-prose">
+		{#if !showChart}
+			<button type="button" aria-expanded={showChart} aria-controls="price-chart">
+				See year trend >
+			</button>
+		{/if}
+		{#if showChart}
+			<p>Test</p>
+		{/if}
+	</div>
 	{#if dev}
 		<button
 			onclick={previewPeakClick}
