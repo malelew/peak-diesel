@@ -28,8 +28,7 @@
 			<button type="button" aria-expanded={showChart} aria-controls="price-chart">
 				See year trend >
 			</button>
-		{/if}
-		{#if showChart}
+		{:else}
 			<p>Test</p>
 		{/if}
 	</div>
