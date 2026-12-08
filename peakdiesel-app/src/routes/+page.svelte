@@ -4,6 +4,8 @@
 	import Answer from '$lib/components/Answer.svelte';
 	let { data } = $props();
 
+	const WEEKS_IN_YEAR = 52;
+
 	let previewPeak = $state(false);
 	let showChart = $state(false);
 
@@ -15,6 +17,8 @@
 	let peakDieselPrice = $derived(dieselPrices.find((p) => p.price_rank == 1) ?? dieselPrices[0]);
 	let latestPrice = $derived(!previewPeak ? dieselPrices[0] : peakDieselPrice);
 	let isPeak = $derived(latestPrice.price_rank == 1);
+
+	let pastYearPrices = $derived(dieselPrices.slice(0, WEEKS_IN_YEAR).toReversed());
 </script>
 
 <main
@@ -25,11 +29,15 @@
 	<Answer {isPeak} {latestPrice}></Answer>
 	<div class="mx-auto w-full max-w-prose">
 		{#if !showChart}
-			<button type="button" aria-expanded={showChart} aria-controls="price-chart">
+			<button
+				onclick={() => (showChart = true)}
+				type="button"
+				class="cursor-pointer rounded border border-white/40 px-4 py-2 text-sm font-medium transition hover:bg-white/10"
+			>
 				See year trend >
 			</button>
 		{:else}
-			<p>Test</p>
+			<div transition:slide>Test</div>
 		{/if}
 	</div>
 	{#if dev}
