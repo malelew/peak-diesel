@@ -30,6 +30,7 @@
 		.x((d) => xScale(new Date(d.Date)))
 		.y((d) => yScale(d.inflation_adjusted_price));
 
+	let peakYear = $derived(new Date(peakPrice.Date).getFullYear());
 	let peakY = $derived(yScale(peakPrice.inflation_adjusted_price));
 	let peakPriceFormatted = $derived(formatPrice(peakPrice.inflation_adjusted_price));
 </script>
@@ -50,6 +51,6 @@
 		fill="currentColor"
 		text-anchor="end"
 		x={WIDTH - MARGIN.right}
-		y={peakY - LABEL_OFFSET}>2008 peak · {peakPriceFormatted}, inflation-adjusted</text
+		y={peakY - LABEL_OFFSET}>{peakYear} peak · {peakPriceFormatted}, inflation-adjusted</text
 	>
 </svg>
