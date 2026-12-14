@@ -8,7 +8,7 @@
 		$props();
 
 	const CHART_FONT_SIZE = 14;
-	const CHART_BOTTOM_PADDING = 6;
+	const LABEL_OFFSET = 6;
 	const WIDTH = 600;
 	const HEIGHT = 260;
 	const MARGIN = { top: 16, right: 16, bottom: 28, left: 44 };
@@ -50,6 +50,6 @@
 		fill="currentColor"
 		text-anchor="end"
 		x={WIDTH - MARGIN.right}
-		y={peakY - CHART_BOTTOM_PADDING}>2008 peak · {peakPriceFormatted}, inflation-adjusted</text
+		y={peakY - LABEL_OFFSET}>2008 peak · {peakPriceFormatted}, inflation-adjusted</text
 	>
 </svg>
