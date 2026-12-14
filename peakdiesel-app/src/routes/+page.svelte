@@ -2,6 +2,7 @@
 	import { dev } from '$app/environment';
 	import { slide } from 'svelte/transition';
 	import Answer from '$lib/components/Answer.svelte';
+	import PriceChart from '$lib/components/PriceChart.svelte';
 	let { data } = $props();
 
 	const WEEKS_IN_YEAR = 52;
@@ -37,7 +38,9 @@
 				See year trend >
 			</button>
 		{:else}
-			<div transition:slide>Test</div>
+			<div transition:slide>
+			<PriceChart dieselPriceData={pastYearPrices} peakPrice={peakDieselPrice}></PriceChart>
+			</div>
 		{/if}
 	</div>
 	{#if dev}
