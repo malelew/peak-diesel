@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { formatDate, formatRank } from '$lib/format';
+	import { formatDate, formatRank, formatPrice } from '$lib/format';
 	import type { DieselPrice } from '$lib/types';
 
 	let { isPeak, latestPrice }: { isPeak: boolean; latestPrice: DieselPrice } = $props();
 	let latestDate = $derived(formatDate(latestPrice.Date));
+	let latestPriceFormatted = $derived(formatPrice(latestPrice.inflation_adjusted_price));
 </script>
 
 <header class="space-y-1">
@@ -15,7 +16,7 @@
 
 <div class="mx-auto max-w-prose space-y-3 text-left">
 	<p>
-		The latest weekly update had diesel at ${latestPrice.Price} per gallon, adjusted for inflation this
+		The latest weekly update had diesel at {latestPriceFormatted} per gallon, adjusted for inflation this
 		ranks as the {!isPeak ? formatRank(latestPrice.price_rank) : ''} highest price on record in the United
 		States.
 	</p>

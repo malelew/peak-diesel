@@ -2,10 +2,13 @@
 	import type { DieselPrice } from '$lib/types';
 	import { line } from 'd3-shape';
 	import { scaleTime, scaleLinear } from 'd3-scale';
+	import { formatPrice } from '$lib/format';
 
 	let { dieselPriceData, peakPrice }: { dieselPriceData: DieselPrice[]; peakPrice: DieselPrice } =
 		$props();
 
+	const CHART_FONT_SIZE = 14;
+	const CHART_BOTTOM_PADDING = 6;
 	const WIDTH = 600;
 	const HEIGHT = 260;
 	const MARGIN = { top: 16, right: 16, bottom: 28, left: 44 };
@@ -28,6 +31,7 @@
 		.y((d) => yScale(d.inflation_adjusted_price));
 
 	let peakY = $derived(yScale(peakPrice.inflation_adjusted_price));
+	let peakPriceFormatted = $derived(formatPrice(peakPrice.inflation_adjusted_price));
 </script>
 
 <svg viewBox="0 0 {WIDTH} {HEIGHT}" class="h-auto w-full">
@@ -41,7 +45,11 @@
 		stroke="currentColor"
 	>
 	</line>
-	<text font-size="12" fill="currentColor" text-anchor="end" x={WIDTH - MARGIN.right} y={peakY - 6}
-		>2008 peak · $7.36, inflation-adjusted</text
+	<text
+		font-size={CHART_FONT_SIZE}
+		fill="currentColor"
+		text-anchor="end"
+		x={WIDTH - MARGIN.right}
+		y={peakY - CHART_BOTTOM_PADDING}>2008 peak · {peakPriceFormatted}, inflation-adjusted</text
 	>
 </svg>
