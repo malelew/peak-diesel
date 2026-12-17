@@ -39,7 +39,7 @@
 			</button>
 		{:else}
 			<div transition:slide>
-			<PriceChart dieselPriceData={pastYearPrices} peakPrice={peakDieselPrice}></PriceChart>
+				<PriceChart dieselPriceData={pastYearPrices} peakPrice={peakDieselPrice}></PriceChart>
 			</div>
 		{/if}
 	</div>
