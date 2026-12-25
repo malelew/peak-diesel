@@ -9,7 +9,7 @@ export function formatRank(num: number): string {
 	return `${numberFormat.format(num)}${suffixes[ordinalRules.select(num) as keyof typeof suffixes]}`;
 }
 
-export function formatDate(date: string): string {
+export function formatDate(date: string | Date): string {
 	return dateFormat.format(new Date(date));
 }
 

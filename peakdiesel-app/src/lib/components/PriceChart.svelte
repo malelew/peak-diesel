@@ -7,6 +7,7 @@
 	let { dieselPriceData, peakPrice }: { dieselPriceData: DieselPrice[]; peakPrice: DieselPrice } =
 		$props();
 
+	const UID = $props.id();
 	const CHART_FONT_SIZE = 14;
 	const INITIAL_WIDTH = 600;
 	const HEIGHT = 260;
@@ -16,7 +17,10 @@
 	let chartWidth = $state(INITIAL_WIDTH);
 
 	let earliestDate = $derived(new Date(dieselPriceData[0].Date));
-	let latestDate = $derived(new Date(dieselPriceData[dieselPriceData.length - 1].Date));
+	let latestPriceData = $derived(dieselPriceData.at(-1)!);
+	let latestDate = $derived(new Date(latestPriceData.Date));
+	let latestPrice = $derived(latestPriceData.inflation_adjusted_price);
+	let latestPriceFormatted = $derived(formatPrice(latestPrice));
 	let xScale = $derived(
 		scaleTime()
 			.domain([earliestDate, latestDate])
@@ -40,7 +44,19 @@
 </script>
 
 <div bind:clientWidth={chartWidth}>
-	<svg viewBox="0 0 {chartWidth} {HEIGHT}" class="h-auto w-full">
+	<svg
+		role="img"
+		aria-labelledby="{UID}-title {UID}-desc"
+		viewBox="0 0 {chartWidth} {HEIGHT}"
+		class="h-auto w-full"
+	>
+		<title id="{UID}-title">National weekly diesel price charted for the previous 12 months</title>
+		<desc id="{UID}-desc"
+			>Inflation-adjusted national diesel prices per gallon, {formatDate(earliestDate)} to {formatDate(
+				latestDate
+			)}. Dashed line marks the all-time high from {peakYear} at {peakPriceFormatted}. Latest week
+			at {latestPriceFormatted}</desc
+		>
 		<g font-size={CHART_FONT_SIZE} fill="currentColor">
 			{#each yTicks as tick}
 				{#if tick !== yTicks.at(-1)}
