@@ -58,7 +58,7 @@
 			at {latestPriceFormatted}</desc
 		>
 		<g font-size={CHART_FONT_SIZE} fill="currentColor">
-			{#each yTicks as tick}
+			{#each yTicks as tick (tick)}
 				{#if tick !== yTicks.at(-1)}
 					<line
 						stroke="currentColor"
